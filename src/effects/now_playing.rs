@@ -1,11 +1,18 @@
 use std::{thread::sleep, time::Duration};
 
-use crate::utils::screen_sizes;
+use crate::utils::{layout, screen_sizes};
 
 pub fn main(_: &Vec<String>) {
-    let (terminal_width, _) = screen_sizes::main().unwrap();
+    let (terminal_width, terminal_height) = screen_sizes::main().unwrap();
+
+    if terminal_height == 0 {
+        println!("the terminal is too small!");
+        return;
+    }
 
     loop {
+        let (indent_top, indent_bottom) = layout::vertical_padding(terminal_height, 1);
+
         let metadata = playerctl::PlayerCtl::metadata();
 
         let artist_title_formatted = format!("{} - {}", metadata.artist, metadata.title);
@@ -16,10 +23,15 @@ pub fn main(_: &Vec<String>) {
             artist_title_formatted, position_length_formatted
         );
 
-        let space_left = " ".repeat(terminal_width / 2 - track_info.len() / 2);
-        let space_right = " ".repeat(terminal_width / 2 - track_info.len() / 2);
+        let pad = terminal_width
+            .saturating_sub(track_info.len())
+            .saturating_div(2);
+        let space_left = " ".repeat(pad);
+        let space_right = " ".repeat(pad);
 
+        print!("{indent_top}");
         print!("{}{}{}\r", space_left, track_info, space_right);
+        print!("{indent_bottom}");
 
         sleep(Duration::from_millis(500));
     }
