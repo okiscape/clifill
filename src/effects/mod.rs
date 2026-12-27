@@ -1,2 +1,2 @@
+pub mod now_playing;
 pub mod sin;
-pub mod start;

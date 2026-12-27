@@ -4,7 +4,7 @@ use std::{
     time::Duration,
 };
 
-use crate::lib::screen_sizes;
+use crate::utils::screen_sizes;
 
 pub fn main() {
     let period: Vec<_> = "⠒⠒⠉⠉⠉⠉⠒⠒⠤⠤⣀⣀⣀⣀⠤⠤"

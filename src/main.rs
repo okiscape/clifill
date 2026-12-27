@@ -1,7 +1,7 @@
 use std::env;
 mod effects;
 mod entrypoints;
-mod lib;
+mod utils;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
@@ -16,8 +16,8 @@ Sources: https://github.com/okiscape/clifill"
     } else {
         match args[1].as_str() {
             "show" => match args.len() {
-                2 => println!("what?"),
-                _ => entrypoints::show::show_entry(&args[2]),
+                2 => println!("please, enter effect name!"),
+                _ => entrypoints::show::show_entry(&args[2], &args[3..].to_vec()),
             },
             _ => entrypoints::help::show_help(),
         }
