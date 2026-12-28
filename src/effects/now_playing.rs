@@ -24,13 +24,38 @@ pub fn main(_: &Vec<String>) {
 
         let metadata = playerctl::PlayerCtl::metadata();
 
+        let position = playerctl::PlayerCtl::position_get();
+        let length = playerctl::PlayerCtl::length_get();
+
         if metadata.artist == "".to_string() && metadata.title == "".to_string() {
             println!("error: artist and title is null");
             break;
         }
 
+        let length_hours = length / 3600.0;
+        let length_minutes = (&length / 60.0) % 60.0;
+        let length_seconds = &length % 60.0;
+
+        let length_formatted = format!(
+            "{:02}:{:02}:{:02}",
+            length_hours.floor(),
+            length_minutes.floor(),
+            length_seconds.floor()
+        );
+
+        let position_hours = position / 3600.0;
+        let position_minutes = (&position / 60.0) % 60.0;
+        let position_seconds = &position % 60.0;
+
+        let position_formatted = format!(
+            "{:02}:{:02}:{:02}",
+            position_hours.floor(),
+            position_minutes.floor(),
+            position_seconds.floor()
+        );
+
         let artist_title_formatted = format!("{} - {}", metadata.artist, metadata.title);
-        let position_length_formatted = format!("{} - {}", "1:20", "3:39");
+        let position_length_formatted = format!("{} - {}", position_formatted, length_formatted);
 
         let track_info = format!(
             "{} // {}",

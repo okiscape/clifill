@@ -25,8 +25,7 @@ checksum = "6aa2c4e539b869820a2b82e1aef6ff40aa85e65decdd5185e83fb4b1249cd00f"
 [[package]]
 name = "playerctl"
 version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "46e64d4850dfbd759aa3f4e303674ee3f697b9548ab60dc0e2571dc43568a7c7"
+source = "git+https://github.com/okiscape/playerctl-rs?branch=master#06350f6fde766a58948346723a483d49d3dfdf6f"
 
 [[package]]
 name = "termion"
