@@ -2,6 +2,15 @@ use std::{thread::sleep, time::Duration};
 
 use crate::utils::{layout, screen_sizes};
 
+pub fn show_help() {
+    println!(
+        "help effect: now playing
+currently playing track info (playerctl)
+
+no available arguments"
+    )
+}
+
 pub fn main(_: &Vec<String>) {
     let (terminal_width, terminal_height) = screen_sizes::main().unwrap();
 

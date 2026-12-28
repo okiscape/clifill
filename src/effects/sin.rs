@@ -6,6 +6,16 @@ use std::{
 
 use crate::utils::screen_sizes;
 
+pub fn show_help() {
+    println!(
+        "help effect: sin
+terminal full-width sinusoid
+
+available arguments:
+  -period [STRING] - replaces sin period"
+    )
+}
+
 pub fn main() {
     let period: Vec<_> = "⠒⠒⠉⠉⠉⠉⠒⠒⠤⠤⣀⣀⣀⣀⠤⠤"
         .chars()
