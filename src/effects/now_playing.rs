@@ -24,6 +24,11 @@ pub fn main(_: &Vec<String>) {
 
         let metadata = playerctl::PlayerCtl::metadata();
 
+        if metadata.artist == "".to_string() && metadata.title == "".to_string() {
+            println!("error: artist and title is null");
+            break;
+        }
+
         let artist_title_formatted = format!("{} - {}", metadata.artist, metadata.title);
         let position_length_formatted = format!("{} - {}", "1:20", "3:39");
 

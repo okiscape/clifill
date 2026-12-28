@@ -1,4 +1,4 @@
-use crate::{effects, entrypoints};
+use crate::effects;
 
 pub fn show_help(args: &Vec<String>) {
     match args {
