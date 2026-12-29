@@ -36,7 +36,7 @@ pub fn main(_: &Vec<String>) {
         }
 
         let length_hours = length / 3600.0;
-        let length_hours_add = match length_hours.round() {
+        let length_hours_add = match length_hours.floor() {
             0.0 => String::from(""),
             _ => format!("{:02}:", length_hours.floor()),
         };
@@ -52,9 +52,9 @@ pub fn main(_: &Vec<String>) {
         );
 
         let position_hours = position / 3600.0;
-        let position_hours_add = match position_hours.round() {
+        let position_hours_add = match position_hours.floor() {
             0.0 => String::from(""),
-            _ => format!("{:02}:", position_hours),
+            _ => format!("{:02}:", position_hours.floor()),
         };
         let position_minutes = (&position / 60.0) % 60.0;
         let position_seconds = &position % 60.0;
@@ -78,6 +78,6 @@ pub fn main(_: &Vec<String>) {
         print!("\x1b[2J\x1b[H{indent_top}{line}{indent_bottom}");
         io::stdout().flush().unwrap();
 
-        sleep(Duration::from_millis(1000));
+        sleep(Duration::from_millis(500));
     }
 }
