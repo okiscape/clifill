@@ -16,15 +16,15 @@ no available arguments"
 }
 
 pub fn main(_: &Vec<String>) {
-    let (terminal_width, terminal_height) = screen_sizes::main().unwrap();
-
-    if terminal_height == 0 {
-        println!("the terminal is too small!");
-        return;
-    }
-    let (indent_top, indent_bottom) = layout::vertical_padding(terminal_height, 1);
-
     loop {
+        let (terminal_width, terminal_height) = screen_sizes::main().unwrap();
+
+        if terminal_height == 0 {
+            println!("error: the terminal is too small!");
+            break;
+        }
+        let (indent_top, indent_bottom) = layout::vertical_padding(terminal_height, 1);
+
         let metadata = playerctl::PlayerCtl::metadata();
 
         let position = playerctl::PlayerCtl::position_get();
@@ -36,23 +36,32 @@ pub fn main(_: &Vec<String>) {
         }
 
         let length_hours = length / 3600.0;
+        let length_hours_add = match length_hours.round() {
+            0.0 => String::from(""),
+            _ => format!("{:02}:", length_hours.floor()),
+        };
+
         let length_minutes = (&length / 60.0) % 60.0;
         let length_seconds = &length % 60.0;
 
         let length_formatted = format!(
-            "{:02}:{:02}:{:02}",
-            length_hours.floor(),
+            "{}{:02}:{:02}",
+            length_hours_add,
             length_minutes.floor(),
             length_seconds.floor()
         );
 
         let position_hours = position / 3600.0;
+        let position_hours_add = match position_hours.round() {
+            0.0 => String::from(""),
+            _ => format!("{:02}:", position_hours),
+        };
         let position_minutes = (&position / 60.0) % 60.0;
         let position_seconds = &position % 60.0;
 
         let position_formatted = format!(
-            "{:02}:{:02}:{:02}",
-            position_hours.floor(),
+            "{}{:02}:{:02}",
+            position_hours_add,
             position_minutes.floor(),
             position_seconds.floor()
         );
@@ -69,6 +78,6 @@ pub fn main(_: &Vec<String>) {
         print!("\x1b[2J\x1b[H{indent_top}{line}{indent_bottom}");
         io::stdout().flush().unwrap();
 
-        sleep(Duration::from_millis(800));
+        sleep(Duration::from_millis(1000));
     }
 }
